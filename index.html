@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Handlee&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background:linear-gradient(135deg, #ffd1dc, #ffc0cb, #ffb6c1);
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+body::before {
+    content: "💖 🌸 💕 🌼 💗";
+    position: fixed;
+    font-size: 40px;
+    opacity: 0.2;
+    top: 10%;
+    left: 10%;
+}
+
+body::after {
+    content: "💖 🌸 💕 🌼 💗";
+    position: fixed;
+    font-size: 40px;
+    opacity: 0.2;
+    bottom: 10%;
+    right: 10%;
+}
+
+/* Page styling */
+.page {
+    display: none;
+    text-align: center;
+    padding: 40px;
+}
+
+.active {
+    display: block;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff8fab;
+    color: white;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff5c8a;
+}
+
+/* Card style */
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 20px;
+    width: 80%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Icons */
+.icon {
+    font-size: 40px;
+    cursor: pointer;
+    margin: 20px;
+}
+
+/* Letter */
+.letter {
+    background: #fffaf0;
+    padding: 20px;
+    border: 2px dashed #ff8fab;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+/* Memory images */
+.memory img {
+    width: 200px;
+    border-radius: 20px;
+    margin: 10px;
+    transform: rotate(-3deg);
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    gap: 40px;
+}
+
+.iconBox {
+    font-size: 60px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.iconBox p {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.iconBox:hover {
+    transform: scale(1.2);
+}
+
+.msgBtn {
+    font-family: 'Pacifico', cursive;
+    font-size: 18px;
+    background: #ff8fab;
+    color: white;
+    padding: 12px 18px;
+    margin: 10px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Letter style (DIFFERENT FONT) */
+.letter {
+    font-family: 'Handlee', cursive;
+    font-size: 18px;
+    line-height: 1.8;
+    background: repeating-linear-gradient(
+        white,
+        white 28px,
+        #ffd6e0 29px
+    );
+    padding: 25px;
+    border-radius: 15px;
+    width: 80%;
+    margin: 20px auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.memoryContainer {
+    position: relative;
+    height: 80vh;
+}
+
+/* Polaroid frame */
+.polaroid {
+    position: absolute;
+    width: 200px;
+    background: white;
+    padding: 10px 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Image */
+.polaroid img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* Caption (same font as messages) */
+.polaroid p {
+    font-family: 'Handlee', cursive;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* Positions + tilt */
+.pol1 {
+    top: 5%;
+    left: 5%;
+    transform: rotate(-10deg);
+}
+
+.pol2 {
+    top: 10%;
+    right: 5%;
+    transform: rotate(8deg);
+}
+
+.pol3 {
+    top: 40%;
+    left: 35%;
+    transform: rotate(-5deg);
+}
+
+/* Optional hover effect */
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg);
+    z-index: 10;
+}
+ .giftContainer {
+    position: relative;
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Gift box */
+#giftBox {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* Shake effect */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Hearts burst */
+.hearts::before {
+    content: "💖 💕 💗 💞 💓";
+    font-size: 30px;
+    position: absolute;
+    animation: pop 1s ease-out forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* Final message */
+.finalMsg {
+    font-family: 'Handlee', cursive;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+
+</.floatingMsg {
+    position: absolute;
+    font-family: 'Quicksand', sans-serif;
+    background: white;
+    padding: 12px 18px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    animation: floatMsg 4s ease-in-out infinite;
+}
+
+/* Different positions */
+.msg1 {
+    top: 30%;
+    left: 20%;
+}
+
+.msg2 {
+    top: 50%;
+    right: 20%;
+}
+
+/* Floating animation */
+@keyframes floatMsg {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    
+    <h2>I have something for you 💌</h2>
+    <img src="dudu-dudu-cute.gif" width="200">
+    <br>
+    <button onclick="nextPage(2)">What?</button>
+</div>
+<!-- Page 2 -->
+<div class="page" id="page2">
+    <h2>Do you wanna see it? 🎁</h2>
+    <img src="bear.gif" width="200">
+    <br>
+    <button onclick="nextPage(3)">Yes 💖</button>
+    <button onclick="nextPage(2.1)">No 😒</button>
+</div>
+
+<!-- No Page -->
+<div class="page" id="page2.1">
+    <h2>Why not? 😢</h2>
+    <img src="milkandmocha-upset.gif" width="200">
+    <br>
+    <button onclick="nextPage(3)">Okay fine, show me 😤</button>
+</div>
+
+<!-- Main Menu -->
+<div class="page" id="page3">
+    <h2>Choose 💖</h2>
+    <div class="menu">
+    <div class="iconBox" onclick="nextPage(4)">
+        💌
+        <p>Messages</p>
+    </div>
+    <div class="iconBox" onclick="nextPage(5)">
+        📸
+        <p>Memories</p>
+    </div>
+    <div class="iconBox" onclick="nextPage(6)">
+    🎁
+    <p>Surprise</p>
+    </div>
+</div>
+</div>
+
+<!-- Messages -->
+<div class="page" id="page4">
+    <h2>Messages 💌</h2>
+    <div id="messageOptions">
+    <button class="msgBtn" onclick="showLetter(1)">🥺 When you're sad</button>
+    <button class="msgBtn" onclick="showLetter(2)">🥰Random cute</button>
+    <button class="msgBtn" onclick="showLetter(3)">💭💗 Missing you</button>
+</div>
+
+<div id="letterBox"></div>
+
+    <div id="letterBox"></div>
+    <br>
+    <button onclick="nextPage(3)">Back</button>
+</div>
+
+<!-- Memories -->
+<div class="page" id="page5">
+    <h2>Memories 📸</h2>
+    <div class="memoryContainer">
+
+    <div class="polaroid pol1">
+        <img src="img1.jpg">
+        <p>That day felt like magic 🌸</p>
+    </div>
+
+    <div class="polaroid pol2">
+        <img src="img2.jpeg">
+        <p>I have plenty of photos like this😚<br> Can be leaked any time😏</p>
+        
+    </div>
+
+    <div class="polaroid pol3">
+        <img src="img5.jpg">
+        <p>Wish I could pause this moment 🥺</p>
+    </div>
+
+</div>
+
+    <button onclick="nextPage(3)">Back</button>
+</div>
+
+<div class="page" id="page6">
+    <h2>🎁</h2>
+
+    <div class="giftContainer">
+
+        <div id="giftBox" onclick="openGift()">🎁</div>
+
+        <div id="surpriseContent" style="display:none;">
+            <div class="hearts"></div>
+            <p class="finalMsg">
+                 “I wanted to say something important…
+               but I forgot 👀😶”<br> Next time pakka yaad karke ayenge..hehee!!🫠
+            </p>
+         <img src="cute-bear.gif" width="200">
+        </div>
+
+    </div>
+
+    <button onclick="nextPage(7)">Back</button>
+     
+</div>
+<!-- Closing -->
+<div class="page" id="page7">
+    <h2>That's it 💖</h2>
+    <p>I hope you had fun🥹🥹💞</p>
+    <p>Thank you for watching 🌸<b> see you in the next episode!! Till then stay tuned...😉</p>
+<img src="fofo-cute.gif" width="200">
+</div>
+<script>
+function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById("page" + pageNumber).classList.add('active');
+}
+
+function showLetter(type) {
+
+    document.getElementById("messageOptions").style.display = "none";
+
+    let text = "";
+    let gif = "";
+
+    if(type == 1){
+        text = `Hey... I know things feel heavy sometimes 💔<br><br>
+        But I'm trying my all to make it as good as i can 🤍<br>
+        Sometimes I also feel low and can't behave in a proper way, but I'm still learning and hope to be better🫶<br>
+        No matter what, you’re never alone 🌸<br> I will always try to be there, don't know how, but...🙂`;
+        gif = "cry-baby.gif";
+    }
+
+    if(type == 2){
+        text = `You’re my favorite notification 🥺💖<br><br>
+        My comfort person, my happiness,<br>
+        and honestly... my everything 🌼<br> And this is the reason I hate to receive a double-thought feeling when I am calling you.<br>
+        I never like the feeling of thinking twice like, "IS THIS THE RIGHT TIME TO CALL HIM OR TO REACH-OUT HIM?"<br> I don't like it😔`;
+        gif = "bear (1).gif";
+    }
+
+    if(type == 3){
+        text = `I miss you in the smallest moments 💭<br><br>
+        In random thoughts, songs, and silence...<br>
+        It always somehow comes back to you 💕<br><br> Yeah!!...it's very true 💕`;
+        gif = "miss-you-teddy-bears.gif";
+    }
+
+    document.getElementById("letterBox").innerHTML =
+        `<div class="letter">
+            <img src="${gif}" width="120"><br><br>
+            ${text}
+            <br><br>
+            <button onclick="goBack()">⬅ Back</button>
+        </div>`;
+}
+
+/* Back button */
+function goBack(){
+    document.getElementById("letterBox").innerHTML = "";
+    document.getElementById("messageOptions").style.display = "block";
+}
+let clickCount = 0;
+
+function openGift() {
+    const box = document.getElementById("giftBox");
+
+    clickCount++;
+
+    if(clickCount === 1){
+        box.classList.add("shake");
+        setTimeout(() => box.classList.remove("shake"), 500);
+    }
+
+    if(clickCount === 2){
+        box.style.display = "none";
+        document.getElementById("surpriseContent").style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
